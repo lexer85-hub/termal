@@ -150,3 +150,31 @@ dialog [data-close] {position:absolute;top:8px;right:8px;width:36px;height:36px;
  .wp-caption figcaption {font-size:12px}
 }
 @media(min-width:768px){.main-menu .mobile-search{display:none}}
+
+.footer .cookie-settings {background:none;color:#fff;padding:6px 0;font-size:15px;text-align:left}
+.footer .cookie-settings:hover {text-decoration:underline}
+.footer .cookie-settings:focus-visible {outline-color:white}
+#cookie-banner {
+  position:fixed;z-index:20;bottom:max(12px,env(safe-area-inset-bottom));left:0;right:0;
+  width:min(880px,calc(100% - 24px));margin:auto;max-height:80vh;overflow:auto;
+  display:flex;align-items:center;gap:20px;padding:16px 20px;
+  border:1px solid #c6d9eb;border-radius:14px;box-shadow:0 4px 24px #00244f33;
+  background:white;color:#24374a;font-size:14px;line-height:1.45
+}
+#cookie-title {display:block;color:#004ea1;font-size:17px;margin-bottom:3px}
+#cookie-copy {margin:0;text-indent:0}
+#cookie-copy a {text-decoration:underline;text-underline-offset:2px}
+.cookie-actions {display:flex;gap:10px;flex-shrink:0}
+.cookie-actions button {
+  min-height:44px;flex:1 0 auto;padding:8px 14px;border:1px solid #004ea1;
+  border-radius:12px;background:white;color:#004ea1;font-weight:bold
+}
+#cookie-accept {background:#004ea1;color:white}
+.cookie-actions button:hover {background:#edf6ff}
+#cookie-accept:hover {background:#003e81}
+@media(max-width:767px){
+  .footer .cookie-settings {min-height:44px}
+  #cookie-banner {display:block;padding:14px}
+  .cookie-actions {gap:8px;margin-top:12px;flex-wrap:wrap}
+  .cookie-actions button {padding:8px;flex:1 1 115px}
+}

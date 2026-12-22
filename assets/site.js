@@ -217,4 +217,133 @@
     }
     filter(query);
   }
+
+  // Keep archived copies and local previews free of analytics.
+  if (!['termal.ru', 'www.termal.ru'].includes(location.hostname)) return;
+  const policy = document.querySelector('.footer .menu a[href$="/Politika-05112024.pdf"]');
+  if (!policy) return;
+
+  const counter = 45383022;
+  const key = 'termal-analytics-v1';
+  const lifetime = 180 * 86400000;
+  const item = document.createElement('li');
+  const settings = document.createElement('button');
+  settings.type = 'button';
+  settings.className = 'cookie-settings';
+  settings.textContent = 'Настройки cookies';
+  settings.setAttribute('aria-haspopup', 'dialog');
+  settings.setAttribute('aria-controls', 'cookie-banner');
+  item.append(settings);
+  policy.closest('li').after(item);
+
+  const banner = document.createElement('div');
+  banner.id = 'cookie-banner';
+  banner.hidden = true;
+  banner.setAttribute('role', 'dialog');
+  banner.setAttribute('aria-labelledby', 'cookie-title');
+  banner.setAttribute('aria-describedby', 'cookie-copy');
+  banner.innerHTML = `
+    <div><strong id="cookie-title">Аналитика сайта</strong>
+      <p id="cookie-copy">Разрешить Яндекс Метрике использовать cookies для сбора статистики посещений?
+        <a target="_blank" rel="noopener">Политика обработки данных (PDF)</a></p>
+    </div>
+    <div class="cookie-actions">
+      <button type="button" id="cookie-reject">Без аналитики</button>
+      <button type="button" id="cookie-accept">Разрешить</button>
+    </div>`;
+  banner.querySelector('a').href = policy.href;
+  document.body.append(banner);
+  const reject = banner.querySelector('#cookie-reject');
+  const accept = banner.querySelector('#cookie-accept');
+  let editing = false;
+  let allowed = null;
+  let loading = false;
+  let loaded = false;
+  let running = false;
+
+  function readChoice() {
+    try {
+      const choice = JSON.parse(localStorage.getItem(key));
+      if (typeof choice?.allowed === 'boolean' && choice.until > Date.now()) return choice.allowed;
+    } catch {} // No analytics by default when site storage is unavailable.
+    return null;
+  }
+
+  function startCounter() {
+    if (!allowed || running || loading || window['disableYaCounter' + counter]) return;
+    if (!loaded) {
+      loading = true;
+      document.querySelectorAll('form').forEach(el => el.classList.add('ym-disable-submit'));
+      document.querySelectorAll('input, textarea').forEach(el => el.classList.add('ym-disable-keys'));
+      window.ym = window.ym || function () {
+        (window.ym.a = window.ym.a || []).push(arguments);
+      };
+      window.ym.l = Date.now();
+      const script = document.createElement('script');
+      script.async = true;
+      script.referrerPolicy = 'origin';
+      script.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + counter;
+      script.onload = () => {
+        loading = false;
+        loaded = true;
+        startCounter(); // Consent may have been withdrawn during loading.
+      };
+      script.onerror = () => {
+        loading = false;
+        script.remove();
+      };
+      document.head.append(script);
+      return;
+    }
+    running = true;
+    window.ym(counter, 'init', {
+      defer: true, webvisor: false, clickmap: false, trackLinks: false,
+      accurateTrackBounce: false, ecommerce: false, disableYtm: true
+    });
+    // Send only the page path, never search terms or other URL parameters.
+    window.ym(counter, 'hit', location.origin + location.pathname, {
+      referer: document.referrer.split(/[?#]/)[0]
+    });
+  }
+
+  function showBanner(open) {
+    banner.hidden = !open;
+    settings.setAttribute('aria-expanded', String(open));
+    if (!open && editing) settings.focus({ preventScroll: true });
+    if (!open) editing = false;
+  }
+
+  function applyChoice(choice) {
+    allowed = choice;
+    showBanner(choice === null);
+    if (choice) startCounter();
+    else if (running) {
+      running = false;
+      window.ym(counter, 'destruct');
+    }
+  }
+
+  function choose(choice) {
+    try {
+      localStorage.setItem(key, JSON.stringify({ allowed: choice, until: Date.now() + lifetime }));
+    } catch {} // The explicit choice still applies on this page.
+    applyChoice(choice);
+  }
+  settings.onclick = () => {
+    editing = true;
+    showBanner(true);
+    reject.focus({ preventScroll: true });
+  };
+  banner.onkeydown = event => {
+    if (event.key === 'Escape') showBanner(false);
+  };
+  reject.onclick = () => choose(false);
+  accept.onclick = () => choose(true);
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) applyChoice(readChoice());
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) applyChoice(readChoice());
+  });
+  applyChoice(readChoice());
 })();
