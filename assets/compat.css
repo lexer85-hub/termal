@@ -1,0 +1,152 @@
+/* Keep the original theme responsive without the WordPress runtime. */
+[hidden] {display:none!important}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible {outline:3px solid #0093dc;outline-offset:3px}
+button,input,textarea {font:inherit}
+button {border:0;cursor:pointer}
+.header {height:auto;min-height:320px;max-height:none;background-position:center top;background-size:cover}
+.home .header {min-height:400px}
+.header .logo {display:inline-flex;flex-direction:column;align-items:flex-start;max-width:100%}
+.header .logo img {display:block;width:460px;max-width:100%}
+.header .slogan,.header .title2 {margin:0 0 0 22%;white-space:nowrap;line-height:1;top:auto}
+.header .slogan {margin-top:-7%;font-size:clamp(10px,1vw,14px)}
+.header .title2 {font-size:clamp(40px,4.2vw,62px);padding-top:12px}
+.header .phone {margin:10px 0 0}
+.header .phone .btn-import {text-align:center;max-width:198px;margin-bottom:8px;line-height:40px;padding:0 8px}
+.header .mail-application {margin-top:20px}
+.header .mail-application .mail {white-space:nowrap}
+.header #top_search {height:35px;border:1px solid #ccdbe2;max-width:100%}
+.main-menu {position:relative;z-index:10}
+.main-menu #top-menu > li > a {font-size:clamp(14px,1.3vw,18px);padding:11px 9px;white-space:nowrap}
+#top-menu>li:focus-within>.sub-menu,#top-menu>li:hover>.sub-menu {top:100%;visibility:visible;opacity:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:auto;width:min(670px,85vw);overflow:auto;max-height:65vh;left:0;padding:10px}
+#top-menu>li .sub-menu li {width:auto;margin:0}
+#top-menu>li .sub-menu a {font-size:15px;line-height:1.3;padding:8px 12px;color:#fff}
+#top-menu>li .sub-menu a:hover,#top-menu>li .sub-menu a:focus {color:#5fd4ff}
+.container .row > * {min-width:0}
+.header-bottom .category {max-width:94vw}
+main {overflow-wrap:anywhere}
+main .all_content {line-height:1.55}
+main .all_content h1 {margin:16px 0 22px;line-height:1.15}
+main .all_content h2,main .all_content h3 {line-height:1.24}
+main .all_content p {margin:0 0 14px}
+main .all_content .block-catalog,.products {width:auto;max-width:100%;display:block}
+.breadcrumbs {line-height:1.45}
+.breadcrumbs span {color:#666}
+.napravleniya_on_main .block .item img {object-fit:cover}
+.concentrator_on_main .block .item a img, .related_equipment_on_main .block .item a img {width:100%;height:185px;object-fit:contain}
+.news_on_main .row {row-gap:15px}
+.napravleniya_on_main .item,.concentrator_on_main .item,.related_equipment_on_main .item {min-width:0}
+main .item a:hover,.footer a:hover {text-decoration:underline}
+.tab-content>.tab-pane:not([hidden]) {display:block;opacity:1}
+#product_tab {display:flex;flex-wrap:wrap;padding:0;list-style:none;margin:30px 0 20px}
+#product_tab>li:before,ul.archive>li:before {display:none}
+.product .btn_block {margin:0}
+.product .page_content > div > .row {align-items:center}
+.product .page_content > div > .row img {max-height:330px;object-fit:contain}
+.product .similar_products .item img {max-height:195px;object-fit:contain}
+.blok_form_generator {clear:both;margin-top:22px}
+.table-responsive {width:100%;max-width:100%;overflow-x:auto;margin:14px auto;clear:both}
+.table-responsive table {border-collapse:collapse;line-height:1.35}
+.table-responsive table, .table-responsive tr,.table-responsive td {height:auto!important}
+.table-responsive td,.table-responsive th {padding:8px;overflow-wrap:normal}
+.products .table-responsive table {margin:auto}
+.products .table-responsive td {padding:12px}
+.products .table-responsive img {height:120px;object-fit:contain}
+.wp-caption,.wp-caption figcaption {margin:5px auto;max-width:100%;text-align:center}
+.reviews {display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.reviews img {height:100%;width:100%;object-fit:contain;max-height:480px}
+a[data-photo]{cursor:zoom-in}
+ul.archive {list-style:none;margin:12px 0;padding:0}
+ul.archive li {display:block;border-bottom:1px solid #ddd;padding:12px 0}
+main time {display:block;color:#656565;margin:0 0 6px}
+ul.archive li a {text-decoration:none;font-size:17px}
+ul.archive li a:hover {text-decoration:underline}
+.contakt_text, .contakt_form {width:100%;max-width:100%;float:none;height:auto}
+.contakt_text .skachat_rek a {white-space:normal}
+.contakt_form .taitel {display:none}
+.map-frame {margin-top:18px;text-align:center;clear:both}
+.map-frame>*:not(button) {max-width:100%}
+.bottom_block a {color:white}
+dialog {border:0;border-radius:12px;background:white;padding:28px;max-height:92vh;color:#222;max-width:min(94vw,480px)}
+dialog::backdrop {background:#061a30bf}
+dialog [data-close] {position:absolute;top:8px;right:8px;width:36px;height:36px;color:white;background:#004ea1;border-radius:50%;font-size:26px;line-height:1}
+#viewer {max-width:94vw;padding:8px}
+#viewer img {display:block;max-height:85vh;max-width:88vw;object-fit:contain}
+#application h2 {margin:0 32px 16px 0;color:#004ea1}
+#application label {display:block;margin-bottom:10px}
+#application input,#application textarea,.local-search input {width:100%;border:1px solid #bdc9d9;padding:10px;border-radius:5px}
+#application p {font-size:14px;line-height:1.45}
+.local-search {display:flex;gap:6px;margin-bottom:16px}
+.local-search button {background:#004ea1;color:white;padding:0 16px;border-radius:5px}
+@media(min-width:768px) and (max-width:1199px){
+ .header .logo {max-width:100%}
+ .header .title2 {font-size:clamp(28px,3.8vw,40px);margin-top:6px}
+ .header .slogan {font-size:clamp(7px,.9vw,11px);letter-spacing:.3px}
+ .header .phone a,.header .mail-application .mail {font-size:17px}
+ .main-menu #top-menu {padding:0 5px}
+ .main-menu #top-menu > li > a {font-size:clamp(12px,1.34vw,15px);padding:10px 5px}
+ .napravleniya_on_main .block .item a img {height:145px}
+ .related_equipment_on_main .block {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .header .mail-application .btn {padding:8px 16px}
+}
+@media(min-width:768px) and (max-width:991px){
+ .header .slogan,.header .title2 {margin:0;white-space:normal;line-height:1.24}
+ .header .slogan {font-size:10px;padding-top:5px}
+ .header .mail-application .mail {font-size:16px}
+ .header .phone p.item2 {margin-top:4px}
+ .napravleniya_on_main .block,.concentrator_on_main .block {grid-template-columns:repeat(2,1fr)}
+ .header .phone {margin-top:6px}
+}
+@media(max-width:767px){
+ .header,.home .header {background:none;min-height:0;height:auto;padding-top:12px;margin-bottom:10px}
+ .header .logo {display:flex;max-width:285px;margin:0 auto}
+ .header .slogan,.header .title2 {margin-left:22%;text-align:left;letter-spacing:0}
+ .header .slogan {font-size:9px}
+ .header .title2 {font-size:37px;padding-top:7px;margin-bottom:5px}
+ .header .phone,.header .mail-application {margin:5px auto;text-align:center}
+ .header .phone p,.header .phone .btn-import,.header-bottom,#searchform {display:none}
+ .header .phone {display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+ .header .phone a {font-size:clamp(13px,3.8vw,17px)}
+ .header .mail-application .mail {font-size:16px;display:inline-block;margin:0 0 10px 0;padding-left:0}
+ .header .mail-application .mail:before {display:none}
+ .header a.zvonok {display:inline-block;font-size:14px;margin-left:10px;padding:6px 12px}
+ #top_menu_btn {position:static;display:block;width:100%;padding:11px 18px;float:none;background:#004ea1;color:white;text-align:left;border-radius:12px}
+ #top_menu_btn:before {content:"Разделы сайта";float:right}
+ #top_menu_btn span {display:block;width:21px;border-color:white;margin:4px 0}
+ .main-menu {margin-top:8px}
+ .menu-header-container,.lef-sidebar {display:none}
+ .menu-header-container.is-open {display:block}
+ .main-menu ul {display:block}
+ #top-menu>li .sub-menu,#top-menu>li:hover>.sub-menu,#top-menu>li:focus-within>.sub-menu {display:none}
+ .main-menu #top-menu > li > a {font-size:16px;padding:10px 14px}
+ .main-menu #top-menu > li.current-menu-item > a {color:#83daff}
+ .napravleniya_on_main .block,.concentrator_on_main .block,.related_equipment_on_main .block {grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 10px}
+ .napravleniya_on_main .block .item a img,.concentrator_on_main .block .item a img,.related_equipment_on_main .block .item a img {height:clamp(100px,30vw,160px)}
+ .napravleniya_on_main p {font-size:18px;line-height:1.2}
+ main h1.title-page,main p.title-page {font-size:24px;line-height:1.18}
+ .products table,.products tbody,.products tr,.products td {display:block;width:100%!important}
+ .product .page_content > div > .row img {max-height:240px;display:block;margin:auto}
+ .product .btn_block {margin:10px auto;text-align:center}
+ #product_tab {margin-top:18px}
+ .table-responsive table {max-width:none}
+ .product .table-responsive table tr td {padding:9px}
+ .block-certification .certificate {max-width:28%;margin:1%}
+ .footer .bottom_block>div {margin:6px 0}
+}
+
+#top-menu>li>.sub-menu {width:min(670px,85vw);margin:0;display:none}
+#top-menu>li .sub-menu li {height:auto}
+#post-358 .block-catalog .catalog .content {max-width:100%;width:100%;line-height:1.55}
+#post-358 .block-catalog .catalog {height:auto;display:flow-root}
+#post-358 .block-catalog .catalog .content .description {position:static;line-height:1.5}
+#post-358 .block-catalog .catalog .content .description:empty {display:none}
+#post-358 .block-catalog .catalog .content a img {float:none;max-width:100%;margin:0 auto;display:block}
+#post-358 .block-catalog .catalog .content a.description {display:block;text-align:center}
+@media(min-width:768px) and (max-width:991px){
+  .header-bottom .category li a {font-size:13px}
+}
+@media(max-width:767px){
+ .napravleniya_on_main p {margin:16px auto;text-indent:0}
+ .home .info {padding-top:0;margin-top:0}
+ .wp-caption figcaption {font-size:12px}
+}
+@media(min-width:768px){.main-menu .mobile-search{display:none}}
